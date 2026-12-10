@@ -118,6 +118,8 @@ Requires Node.js >= 20 (see `engines` in package.json).
   `npm ls zod` must show one deduped version (`npm dedupe` if the lock regresses).
 - **TypeScript is held at 6.x**: `ts-jest` declares `typescript >=4.3 <7`. TS 6 no longer
   auto-includes `@types/*`, hence `"types": ["node", "jest"]` in `tsconfig.json`.
+- **`overrides` for `glob`/`minimatch`** force patched versions into jest 30's dev-only chain, which
+  pins releases with open advisories. Drop them once jest depends on patched versions itself.
 
 ## Releases (Obot / npx)
 Obot runs the stdio entry with its `npx` runtime from a fixed GitHub release tarball,
