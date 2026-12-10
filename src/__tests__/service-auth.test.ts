@@ -1,4 +1,4 @@
-import { SignJWT, generateKeyPair, type KeyLike } from 'jose';
+import { SignJWT, generateKeyPair } from 'jose';
 import {
   createServiceTokenVerifier,
   loadServiceAuthConfig,
@@ -19,8 +19,8 @@ const CONFIG: ServiceAuthConfig = {
   allowedClientIds: [CALLER],
 };
 
-let privateKey: KeyLike;
-let publicKey: KeyLike;
+let privateKey: CryptoKey;
+let publicKey: CryptoKey;
 
 beforeAll(async () => {
   const pair = await generateKeyPair('RS256');

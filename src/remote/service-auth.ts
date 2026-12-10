@@ -16,7 +16,7 @@
  * Fail-safe: disabled unless ENTRA_ALLOWED_CLIENT_IDS is set (loadServiceAuthConfig
  * returns null), so a deployment that doesn't opt in behaves exactly as before.
  */
-import { jwtVerify, createRemoteJWKSet, type JWTVerifyGetKey, type KeyLike } from "jose";
+import { jwtVerify, createRemoteJWKSet, type JWTVerifyGetKey, type CryptoKey } from "jose";
 import type { AuthInfo } from "@modelcontextprotocol/sdk/server/auth/types.js";
 import { errorFields, silentLogger, type Logger } from "../logger.js";
 
@@ -88,7 +88,7 @@ export function loadServiceAuthConfig(tenantId: string): ServiceAuthConfig | nul
  */
 export function createServiceTokenVerifier(
   config: ServiceAuthConfig,
-  keyInput?: JWTVerifyGetKey | KeyLike | Uint8Array,
+  keyInput?: JWTVerifyGetKey | CryptoKey | Uint8Array,
   logger: Logger = silentLogger,
 ): ServiceTokenVerifier {
   // jose has separate overloads for a static key vs a getKey function. Normalize
