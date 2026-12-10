@@ -112,10 +112,22 @@ Requires Node.js >= 20 (see `engines` in package.json).
   (needs `count(distinct(X))`). Verified against prod Seq. The `sql_query` description and the
   `seq-ops` skill are what the model copies from, so an invalid example there costs a round trip on
   every investigation — keep both correct.
-- **zod must be `^3.25`** (not `^3.24`): the SDK (`@modelcontextprotocol/sdk` `^1.29`) needs
-  `zod ^3.25 || ^4.0`. With an older zod two copies install (project 3.x + the SDK's 4.x), and the
+- **Keep exactly one zod in the tree** (currently `^4`): the SDK (`@modelcontextprotocol/sdk`)
+  accepts `zod ^3.25 || ^4.0`. With two copies installed (project vs. the SDK's), the
   `ZodRawShapeCompat` types in `server.tool(...)` blow up `tsc` (TS2589, multi-minute typecheck).
-  Keep a single deduped zod 3.25.x (`npm dedupe` if the lock regresses).
+  `npm ls zod` must show one deduped version (`npm dedupe` if the lock regresses).
+- **TypeScript is held at 6.x**: `ts-jest` declares `typescript >=4.3 <7`. TS 6 no longer
+  auto-includes `@types/*`, hence `"types": ["node", "jest"]` in `tsconfig.json`.
+- **`overrides` for `glob`/`minimatch`** force patched versions into jest 30's dev-only chain, which
+  pins releases with open advisories. Drop them once jest depends on patched versions itself.
+
+## Releases (Obot / npx)
+Obot runs the stdio entry with its `npx` runtime from a fixed GitHub release tarball,
+`https://github.com/WebMed-EPJ/mcp-server-seq/releases/download/v<version>/mcp-seq-<version>.tgz`.
+Never from the npm registry: `mcp-seq` on npm is the upstream package, without WebMed's redaction.
+To release: bump `version` in `package.json` in a PR, merge, then run the `release` workflow
+(`.github/workflows/release.yml`) on `master`. It refuses to run if `v<version>` already exists —
+release assets are immutable.
 
 ## Docker (remote HTTP server)
 `Dockerfile` builds the remote connector only (multi-stage: `tsc` → slim prod runtime, `node
