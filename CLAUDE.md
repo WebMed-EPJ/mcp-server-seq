@@ -127,7 +127,9 @@ Obot runs the stdio entry with its `npx` runtime from a fixed GitHub release tar
 Never from the npm registry: `mcp-seq` on npm is the upstream package, without WebMed's redaction.
 To release: bump `version` in `package.json` in a PR, merge, then run the `release` workflow
 (`.github/workflows/release.yml`) on `master`. It refuses to run if `v<version>` already exists —
-release assets are immutable.
+release assets are immutable. The publish job reserves the tag before creating the release; if the
+release step then fails, delete that orphan tag (no release attached) before re-running. The packed
+manifest has its `dependencies` stripped, since `build/seq-server.js` is self-contained.
 
 ## Docker (remote HTTP server)
 `Dockerfile` builds the remote connector only (multi-stage: `tsc` → slim prod runtime, `node
