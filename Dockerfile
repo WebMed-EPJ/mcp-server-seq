@@ -17,7 +17,7 @@
 # (build/seq-server.js, run by the Claude Code seq-ops plugin) does not need a
 # container.
 
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 LABEL maintainer="WebMed EPJ"
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -29,7 +29,7 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npx tsc -p tsconfig.json --outDir dist-server
 
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 LABEL maintainer="WebMed EPJ"
 ENV NODE_ENV=production
 ENV PORT=8790
